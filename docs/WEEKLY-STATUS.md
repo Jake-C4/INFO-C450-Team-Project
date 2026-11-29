@@ -16,7 +16,7 @@ This is the one file your instructor checks each week. Keep each entry short: so
 - **Open questions:** If Alex is the only member available, should the form select Alex automatically? What date and time should we use for the sample Sunday Potluck each time we start over?
 - **AI use:** We gave Copilot one task at a time. On T11, its browser test reused old form values. It removed the extra test entries and repeated the checks.
 - **Change request:** None.
-- **Instructor response:** *(For the instructor.)*
+- **Instructor response:** *jLyst: Approved*
 
 ---
 ## Week 5 — November 19, 2026
