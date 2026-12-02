@@ -5,7 +5,18 @@
 > **Filled-in Example:** `docs/examples/weekly-status-example.md`
 
 This is the one file your instructor checks each week. Keep each entry short: someone should be able to read it in a minute.
+
 ---
+
+## Week 7 — December 2, 2026
+
+- **Done:** The P1 rerun reached T11. Sunday Potluck showed Dec. 5 at 7 p.m. in Chicago and 8 p.m. in Indianapolis. The member field started blank with Alex as the only choice. I entered Napkins for Alex twice. Both entries stayed after each missing-field test; a separate valid submission saved once. Both Week 6 gaps are closed in [Tasks §3](tasks.md#3-gap-log-weeks-67).
+- **Next:** Jacob will update the Specification’s review note. Kenneth and I will check the detail lookup below. The team still needs to date its approvals and sync the documents.
+- **Blockers:** The local server stopped responding during T4. Restarting it let us finish.
+- **Open questions:** The detail page found its record in the group list. We still need to verify the separate lookup in Data & API §4 before Week 8.
+- **AI use:** Copilot tested one task at a time; T8 showed the existing host check already worked.
+- **Change request:** None.
+- **Instructor response:** *(For the instructor.)*
 
 ---
 ## Week 6 — November 25, 2026
