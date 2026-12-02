@@ -1,82 +1,97 @@
 # HostCircle — Data & API Design
 
-> **When:** Week 3 (Sections 0–2), Week 4 (Sections 3–4) · **Owner:** Architecture Lead / Data & API owner (to confirm)
+> **When:** Week 3 (Sections 0–2), Week 4 (Sections 3–4) · **Owner:** Kenneth Elmore, Architecture Lead / Data & API owner
 >
-> **Version:** 0.1 (draft)
+> **Version:** 0.3 (Revision 2) · November 28, 2026
 >
 > **Approved on:** Pending team review
 
-This draft adapts the Product Owner-provided Data & API draft to the current proposed requirements in `docs/specification.md`. It is not approved. Update it after the Specification and ADR-00 are reviewed; unresolved product questions remain in the Specification.
+This revision aligns the Data & API Design with Specification decisions Q1, Q2, Q3, Q5, and Q6 and with Plan Revision 2 ADR-00 through ADR-07. It defines the P1 technical contract for the simulated course build. Final team approval remains pending.
 
 ## 0. Database & Storage
 
-**Database:** PostgreSQL via Supabase, proposed pending confirmation in `docs/plan.md` ADR-00.
+**Database target:** PostgreSQL via Supabase, as established in Plan ADR-00.
 
-**Build option:** Simulated backend for the course build. The simulation must follow the entities, field names, endpoints, and response shapes below.
+**P1 course build:** Simulated backend using one seed JSON file per entity in `data/`, data access functions in `data.js`, and `localStorage` for browser persistence after first use. The simulation must follow the entities, stored field names, endpoint behavior, validation rules, and response shapes below.
+
+**Hosting:** GitHub Pages from the repository root, as established in Plan ADR-00.
 
 **We store:** Groups, group membership, gatherings, assigned hosts, and contributions with their responsible members.
 
-**We do NOT store:** Passwords, payment information, contact lists, private messages, member rankings, contribution scores, or unrelated profile data.
+**We do NOT store:** Passwords, payment information, contact lists, private messages, RSVP/headcount data, invitations, member rankings, contribution scores, automatic next-host recommendations, or unrelated profile data.
 
-**Sensitive fields:** `Member.display_name` is personal data. Use fictional names in the public prototype. A future real implementation must restrict group records to that group's authenticated members.
+**Sensitive fields:** `Member.display_name` is personal data. The public prototype uses fictional names. A future real implementation must authenticate users and restrict each group's records to authorized group members.
 
-**Pending decisions:** Confirm the database in ADR-00; decide whether groups and members are fixed sample data; resolve host and contribution permissions; confirm whether a history-based rotation, event invitations, or RSVP/headcount tracking are required. See Specification Q1, Q2, Q5, Q6, and Q9. Invitations and attendance are not modeled in this draft.
+**P1 data source:** The prototype uses fixed fictional groups and members. Alex is the demo member and belongs to Game Club and Sunday Supper. Jo belongs to Game Club. Sam belongs only to Book Swap. Membership choices come from `GroupMember`; P1 has no group-creation, member-creation, membership-management, or login endpoints.
+
+**Fair hosting support:** P1 records the assigned host on each Gathering and displays that host when the Gathering is opened. The group remains responsible for agreeing on future hosts. P1 does not calculate, rank, score, or recommend the next host, so no separate HostHistory or rotation entity is required.
+
+**Open product questions not modeled in P1:** Q4 and Q9 remain open in the Specification. Because no current P1 requirement calls for duplicate prevention, cancellation workflows, invitations, notifications, or external communication, those capabilities are not modeled in this revision. Pilot feasibility and pilot measurement (Q7 and Q8) are evaluation questions rather than P1 data/API requirements. Any later requirement change must update the Specification, this document, the Plan, and affected Tasks.
 
 ## 1. Entities
 
-Every field below traces to a proposed requirement in the Specification. The entities and fields remain provisional until the team approves those requirements.
+Every P1 field below traces to R1, R2, or R3.
 
 ### Entity: Group
 
 | Field | Type | Key | Required? | Req ID |
-|-------|------|-----|-----------|--------|
+|---|---|---|---|---|
 | `id` | uuid | PK | Yes | R1 |
-| `name` | varchar(100) | | Yes | R1 |
-
-**Delete rule:** Deleting a Group would delete its GroupMember and Gathering records; deleting a Gathering would delete its Contributions. This destructive behavior is proposed only and must not be implemented until the team decides whether deletion is in scope.
+| `name` | varchar(100) |  | Yes | R1 |
 
 ### Entity: Member
 
 | Field | Type | Key | Required? | Req ID |
-|-------|------|-----|-----------|--------|
+|---|---|---|---|---|
 | `id` | uuid | PK | Yes | R2, R3 |
-| `display_name` | varchar(80) | | Yes | R2, R3 |
-
-**Delete rule:** Block deletion while a Member is referenced by a GroupMember, Gathering host, or Contribution, to preserve group and gathering history.
+| `display_name` | varchar(80) |  | Yes | R2, R3 |
 
 ### Entity: GroupMember
 
 | Field | Type | Key | Required? | Req ID |
-|-------|------|-----|-----------|--------|
+|---|---|---|---|---|
 | `group_id` | uuid | PK, FK → Group | Yes | R1, R2, R3 |
 | `member_id` | uuid | PK, FK → Member | Yes | R1, R2, R3 |
 
-The composite primary key prevents duplicate membership. Deleting a Group deletes its GroupMember records. Deleting a Member is blocked while referenced.
+The composite primary key prevents duplicate membership.
 
 ### Entity: Gathering
 
 | Field | Type | Key | Required? | Req ID |
-|-------|------|-----|-----------|--------|
+|---|---|---|---|---|
 | `id` | uuid | PK | Yes | R1 |
 | `group_id` | uuid | FK → Group | Yes | R1 |
-| `title` | varchar(120) | | Yes | R1 |
-| `scheduled_at` | timestamptz | | Yes | R1 |
+| `title` | varchar(120) |  | Yes | R1 |
+| `scheduled_at` | timestamptz |  | Yes | R1 |
 | `host_member_id` | uuid | FK → Member | No | R2 |
 
-Deleting a Group deletes its Gatherings. Deleting a Member referenced as a host is blocked. `host_member_id` is optional so a gathering can be created before its host is assigned.
+`host_member_id` is optional so a gathering can be created before the group agrees on its host. The data layer must verify that a non-null host belongs to the Gathering's Group through `GroupMember`.
 
 ### Entity: Contribution
 
 | Field | Type | Key | Required? | Req ID |
-|-------|------|-----|-----------|--------|
+|---|---|---|---|---|
 | `id` | uuid | PK | Yes | R3 |
 | `gathering_id` | uuid | FK → Gathering | Yes | R3 |
 | `member_id` | uuid | FK → Member | Yes | R3 |
-| `description` | varchar(200) | | Yes | R3 |
+| `description` | varchar(200) |  | Yes | R3 |
 
-Deleting a Gathering deletes its Contributions. Deleting a Member referenced by a Contribution is blocked. `description` is a provisional item label; whether quantity or a more specific contribution type is needed is open in Specification Q3.
+A P1 contribution consists of one item `description` and one responsible group member. No separate quantity or category field is required. Quantity may be included in the description, such as `Two bags of ice`. The data layer must verify that the responsible member belongs to the Gathering's Group through `GroupMember`.
 
-**Provisional validation rules:** A host and contribution member must be a member of the Gathering's Group. The team must confirm this rule and the permissions for assigning or recording for another member (Specification Q5).
+### P1 validation rules
+
+1. `Gathering.title` must contain non-whitespace text and must not exceed 120 characters.
+2. `Gathering.scheduled_at` is required. The member enters the gathering date/time in the browser's local time. The UI converts it to an ISO-8601 UTC value before calling `data.js`; the simulated data layer stores and returns that UTC value. When displayed, the UI converts the stored UTC value to the viewer's local time. P1 does not use one fixed application time zone or a separate event-time-zone selector.
+3. A caller may read or change a Gathering only when the caller belongs to its Group.
+4. A non-null `host_member_id` must identify a Member in the Gathering's Group.
+5. `Contribution.description` must contain non-whitespace text and must not exceed 200 characters.
+6. `Contribution.member_id` must identify a Member in the Gathering's Group.
+7. A member of the Gathering's Group may save the host agreed on by the group and may record an item another member of that Group agreed to bring.
+8. P1 does not expose contribution editing/deletion, gathering deletion, group/member management, RSVP/headcount tracking, external notifications, or automatic next-host selection.
+
+### Deletion policy
+
+P1 exposes no delete endpoints and implements no deletion workflow. Future database integrity rules may cascade Group deletion to `GroupMember` and `Gathering`, cascade Gathering deletion to `Contribution`, and block Member deletion while referenced. Those rules require separate product approval before implementation.
 
 ## 2. Entity Relationship Diagram (ERD)
 
@@ -91,10 +106,12 @@ erDiagram
 
     GROUP {
         uuid id PK
+        varchar name
     }
 
     MEMBER {
         uuid id PK
+        varchar display_name
     }
 
     GROUP_MEMBER {
@@ -105,6 +122,8 @@ erDiagram
     GATHERING {
         uuid id PK
         uuid group_id FK
+        varchar title
+        timestamptz scheduled_at
         uuid host_member_id FK
     }
 
@@ -112,33 +131,44 @@ erDiagram
         uuid id PK
         uuid gathering_id FK
         uuid member_id FK
+        varchar description
     }
 ```
 
-The ERD shows the proposed relationships. Same-group host and contributor validation is an application rule and is not expressed by these foreign keys alone.
+The ERD reflects the five P1 entities and their required relationships. Same-group host and contributor validation is an application/data-layer rule; the listed foreign keys alone do not prove that a referenced Member belongs to the same Group as the Gathering.
 
 ## 3. Normalization Check
 
-- [x] **1NF** — Each field holds one value; contributions are separate records rather than a list on Gathering.
-- [x] **2NF** — Each non-key field depends on its entity's full primary key; GroupMember has no non-key fields.
-- [x] **3NF** — Group, Member, Gathering, and Contribution details are stored on their own entities rather than duplicated on related entities.
+- [x] **1NF:** Each field holds one value. Contributions are separate records rather than a list stored on Gathering.
+- [x] **2NF:** Each non-key field depends on its entity's full primary key. `GroupMember` has no non-key fields.
+- [x] **3NF:** Group, Member, Gathering, and Contribution details are stored on their own entities rather than duplicated on related entities.
 
-**Intentional exceptions:** None in this draft.
+**Intentional exceptions:** None for P1. `memberDisplayName` is a derived API response value and is not stored on `Contribution`.
 
 ## 4. API Endpoints
 
-These are proposed endpoints for R1–R3. Permission details remain pending Specification Q5. No group/member setup endpoints are defined until Q6 is resolved. Login endpoints are not included because the Specification has no login requirement and ADR-00 has not been confirmed.
+The P1 simulated API uses the following six operations. Each operation has one matching function in `data.js`. Stored fields use snake_case; response properties use camelCase.
 
 | Req ID | Method | Path | Request | Success response | Errors | Who can call it |
-|--------|--------|------|---------|------------------|--------|-----------------|
-| R1 | `POST` | `/v1/groups/{groupId}/gatherings` | `{ "title": string, "scheduledAt": ISO-8601 datetime }` | `201` with the created Gathering | `400`, `401`, `403`, `404` | Group member; permission policy pending Q5 |
-| R1 | `GET` | `/v1/groups/{groupId}/gatherings` | None | `200` with an array of Gatherings | `401`, `403`, `404` | Group member; permission policy pending Q5 |
-| R1 | `GET` | `/v1/gatherings/{gatheringId}` | None | `200` with the Gathering, including its host reference | `401`, `403`, `404` | Group member; permission policy pending Q5 |
-| R2 | `PATCH` | `/v1/gatherings/{gatheringId}` | `{ "hostMemberId": uuid }` | `200` with the updated Gathering | `400`, `401`, `403`, `404` | Group member; permission policy pending Q5 |
-| R3 | `POST` | `/v1/gatherings/{gatheringId}/contributions` | `{ "memberId": uuid, "description": string }` | `201` with the created Contribution | `400`, `401`, `403`, `404` | Group member; permission policy pending Q5 |
-| R3 | `GET` | `/v1/gatherings/{gatheringId}/contributions` | None | `200` with an array of Contributions | `401`, `403`, `404` | Group member; permission policy pending Q5 |
+|---|---|---|---|---|---|---|
+| R1 | `POST` | `/v1/groups/{groupId}/gatherings` | `{ "title": string, "scheduledAt": ISO-8601 UTC datetime }` | `201` with created Gathering | `400`, `403`, `404` | Member of the selected Group |
+| R1 | `GET` | `/v1/groups/{groupId}/gatherings` | None | `200` with array of Gatherings | `403`, `404` | Member of the selected Group |
+| R1 | `GET` | `/v1/gatherings/{gatheringId}` | None | `200` with Gathering, including host reference | `403`, `404` | Member of the Gathering's Group |
+| R2 | `PATCH` | `/v1/gatherings/{gatheringId}` | `{ "hostMemberId": uuid }` | `200` with updated Gathering | `400`, `403`, `404` | Member of the Gathering's Group; selected host must belong to that Group |
+| R3 | `POST` | `/v1/gatherings/{gatheringId}/contributions` | `{ "memberId": uuid, "description": string }` | `201` with created Contribution | `400`, `403`, `404` | Member of the Gathering's Group; responsible member must belong to that Group |
+| R3 | `GET` | `/v1/gatherings/{gatheringId}/contributions` | None | `200` with array of Contributions | `403`, `404` | Member of the Gathering's Group |
 
-### Proposed response shapes
+**Authentication distinction:** The P1 simulation has no actual login or authentication layer, so its defined error set is `400`, `403`, and `404`. The simulated data layer enforces the fixed demo member's group access and uses `403` for access or same-group eligibility failures. A future authenticated Supabase implementation should additionally return `401` for missing or invalid authentication.
+
+**P1 host update behavior:** `PATCH /v1/gatherings/{gatheringId}` assigns or replaces the host with an eligible member of the Gathering's Group. Clearing a host by setting `hostMemberId` to `null` is not defined in P1 because host removal is not a current requirement.
+
+### Error behavior
+
+- `400 Bad Request`: Required field missing, blank, malformed, too long, or invalid date/time.
+- `403 Forbidden`: Demo member cannot access the Group/Gathering, or selected host/contributor is outside the Gathering's Group.
+- `404 Not Found`: Requested Group or Gathering does not exist.
+
+### Response shapes
 
 #### Gathering
 
@@ -147,10 +177,12 @@ These are proposed endpoints for R1–R3. Permission details remain pending Spec
   "id": "uuid",
   "groupId": "uuid",
   "title": "Game Night",
-  "scheduledAt": "2026-12-05T19:00:00Z",
+  "scheduledAt": "2026-12-06T01:00:00Z",
   "hostMemberId": "uuid-or-null"
 }
 ```
+
+`scheduledAt` is always an ISO-8601 UTC value in requests and responses. The interface converts a member's browser-local input to UTC before saving and converts the stored UTC value to the viewer's local time when displaying it. The example above is a UTC contract example only; it does not establish a fixed application time zone. The proposed Sunday Potluck seed uses the same value but remains pending confirmation in the Week 7 Gap Log.
 
 #### Contribution
 
@@ -159,23 +191,35 @@ These are proposed endpoints for R1–R3. Permission details remain pending Spec
   "id": "uuid",
   "gatheringId": "uuid",
   "memberId": "uuid",
-  "description": "Ice",
-  "memberDisplayName": "Sample Member"
+  "description": "Two bags of ice",
+  "memberDisplayName": "Jo"
 }
 ```
 
-`memberDisplayName` is derived from the related Member record and is not stored on Contribution. Responses and field names are provisional until the Specification and this document are approved.
+`memberDisplayName` is derived from the related Member record and is not stored on Contribution.
 
-## Requirement Traceability
+## 5. Requirement Traceability
 
-| Requirement | Entities and fields | Endpoints | Status |
-|-------------|---------------------|-----------|--------|
-| R1 | Group, GroupMember, Gathering (`id`, `group_id`, `title`, `scheduled_at`) | `POST/GET /v1/groups/{groupId}/gatherings`, `GET /v1/gatherings/{gatheringId}` | Draft; group/member setup and deletion behavior unresolved. |
-| R2 | Member, GroupMember, Gathering (`host_member_id`) | `PATCH /v1/gatherings/{gatheringId}` | Draft; eligibility and permissions unresolved. |
-| R3 | Member, GroupMember, Contribution (`gathering_id`, `member_id`, `description`) | `POST/GET /v1/gatherings/{gatheringId}/contributions` | Draft; contribution definition and permissions unresolved. |
+| Requirement | Entities and fields | Endpoints | Plan/Tasks coverage | Status |
+|---|---|---|---|---|
+| R1 | Group, GroupMember, Gathering (`id`, `group_id`, `title`, `scheduled_at`) | `POST/GET /v1/groups/{groupId}/gatherings`; `GET /v1/gatherings/{gatheringId}` | Plan §3 rows 2–4; T1–T6 | P1 contract defined; browser-local input, UTC storage/response, and viewer-local display align with ADR-05. |
+| R2 | Member, GroupMember, Gathering (`host_member_id`) | `PATCH /v1/gatherings/{gatheringId}`; read with `GET` on the same path | Plan §3 rows 4–5; T6–T8 | P1 contract defined; same-group permission and eligibility rule approved. |
+| R3 | Member, GroupMember, Contribution (`gathering_id`, `member_id`, `description`) | `POST/GET /v1/gatherings/{gatheringId}/contributions` | Plan §3 rows 4 and 6; T6, T9–T11 | P1 contract defined; contribution definition and same-group permission rule approved. |
+
+## 6. Review Notes
+
+- The five-entity model and six P1 operations align with Plan Revision 2 and Tasks T0–T11.
+- ADR-05 is implemented as browser-local entry, UTC storage/API responses, and viewer-local display. No `time_zone` field or event-time-zone selector is required for P1.
+- Q1 requires no HostHistory entity or next-host endpoint for P1.
+- Q2 requires no RSVP, Attendance, Guest, or Invitation entity or endpoint for P1.
+- Q3 is represented by `Contribution.description` plus `Contribution.member_id`.
+- Q5 is enforced through caller group membership and same-group host/contributor validation.
+- Q6 is represented by fixed seed data and no group/member management endpoints.
+- Q4 and Q9 are not modeled because the current P1 requirements do not include duplicate prevention, cancellation workflows, contribution editing/deletion, invitations, notifications, or external communication.
+- The ERD source has been completed and reviewed for consistency with the entity tables. Final team review remains pending.
 
 ## SVC Self-Check
 
-- [x] **Simple** — Proposed entities are nouns from the Spec and API paths use nouns.
-- [ ] **Valuable** — Fields and endpoints trace to proposed requirement IDs; permissions and sensitive-data handling need team approval.
-- [ ] **Complete** — Database must match ADR-00; open questions must be resolved; ERD must be rendered and reviewed; endpoint permissions and delete rules must be approved; team approval is pending.
+- [x] **Simple:** Entities are nouns from the Specification; API paths use nouns; each operation maps to R1, R2, or R3.
+- [x] **Valuable:** Every field and endpoint traces to a P1 requirement; same-group permissions, time handling, and sensitive-data handling are explicit.
+- [x] **Complete except for team approval:** The database matches ADR-00; the time contract matches ADR-05; Q1, Q2, Q3, Q5, and Q6 are incorporated; the ERD matches the entity tables; endpoint permissions and P1 deletion scope are explicit; requirement traceability is complete. Formal team approval is still pending.
