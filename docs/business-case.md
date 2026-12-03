@@ -1,65 +1,47 @@
-# [Product/Service Name] — Business Case
+# HostCircle — Business Case
 
-> **When:** Week 1 · **Owner:** Product Owner · **Done when:** every item in the SVC Self-Check at the end is true.
+> **When:** Week 1 · **Owner:** Jacob (Product Owner) · **Done when:** every item in the SVC Self-Check at the end is true.
+>
+> **Version:** 1.0
 >
 > **Sponsor decision:** Go / No-go · **By:** ___ · **Date:** ___
->
-> **Filled-in Example:** `docs/examples/business-case-example.md`
-
-The Business Case answers one question: *should we do this at all?* Keep it to about one page — detailed requirements belong in the Spec.
-
----
 
 ## 1. Problem
 
-**Who is affected?** *(A specific group of people, not "everyone.")*
+**Who is affected?** Friends who regularly take turns hosting gatherings such as game nights, dinners, and watch parties.
 
-**What's wrong today?** *(1–2 sentences about the situation — not the solution.)*
+**What's wrong today?** Plans and who's bringing what stay only in group chats, social media event posts, and memory. Hosts we interviewed described duplicate snacks while essentials like ice were missed, and one said they rely on memory and scattered texts.
 
-**How will we know it worked?** *(A measurable outcome, e.g. "70% of members use it within a month.")*
-
----
+**How will we know it worked?** In a four week test with a small number of groups, at least 80% of gatherings created have a host and at least one contribution recorded, and participants say the sharing seems more fair.
 
 ## 2. Proposed Solution
 
-*One short paragraph in plain language. No tech stack, no screens.*
-
----
+A simple website where a friend group creates a gathering, records who is hosting, and lists what each person is bringing, so everyone can see the same plan in one place.
 
 ## 3. Options Considered
 
-*Always compare against doing nothing — it's the baseline every other option has to beat. Mark the one you recommend.*
-
 | Option | Description | Pros | Cons |
 |--------|-------------|------|------|
-| Do nothing | | | |
-| Option A | | | |
-| Option B | | | |
-
----
+| Do nothing | Keep using group chats, memory, and personal lists | No cost, nothing new to learn | Duplicate and missing items keep happening |
+| Option A | Use a shared calendar, group chat, or shared list | Free, groups may already use them | Details end up in different places |
+| **Option B (recommended)** | Build HostCircle | One shared place for the host and who's bringing what | Takes build time, a real service has ongoing costs |
 
 ## 4. Can We, and Is It Worth It?
 
-*Answer honestly. If any answer is a clear "no," stop and rethink.*
-
 | Question | Answer |
 |----------|--------|
-| **Will people actually use it?** | |
-| **Can we build it with what we have?** | |
-| **Can it be done in time to matter?** | |
-| **What does it cost?** One-time and per year — include ongoing costs such as hosting. | |
-| **What do we gain?** Say which benefits are measurable, and how much. Don't invent precise numbers. | |
-
----
+| **Will people actually use it?** | Probably. Hosts we interviewed already track plans and items by hand. |
+| **Can we build it with what we have?** | Yes. The course template gives us a starting point, and our validation build already ran create-gathering, assign-host, and record-contributions. |
+| **Can it be done in time to matter?** | Yes. The first version was validated in Weeks 6–7, and the final build is scheduled for Week 8. |
+| **What does it cost?** | $0 out of pocket: free hosting on GitHub Pages and browser storage for the class build. About 12 team hours in total (guess). A real hosted database later could be free at small scale, check paid tiers before any real launch. |
+| **What do we gain?** | Measurable: the share of gatherings with a host and a recorded contribution (target 80%), and whether participants say sharing feels fair. Real but harder to measure: fewer last minute disasrers over missing items. |
 
 ## 5. Recommendation
 
-*One or two sentences: which option, what you're asking the sponsor to approve, and why now — what gets worse if you wait?*
-
----
+Approve Option B: build HostCircle's first version by creating a gathering, assigning a host, and recording contributions this term. It has already been validated, and if we wait, groups keep tracking plans in chats and memory, which is where the duplicate and missing items came from.
 
 ## SVC Self-Check
 
-- [ ] **Simple** — fits on about one page; no tech stack or screen details.
-- [ ] **Valuable** — the problem names a specific group and a specific pain, not a solution; success is a measurable outcome, not a feature list.
-- [ ] **Complete** — "Do nothing" is compared; ongoing costs are included; the recommendation is one clear choice with a reason to act now; the sponsor has decided.
+- [x] **Simple** — about one page, no tech stack or screen details.
+- [x] **Valuable** — names a specific group and pain; success is measurable.
+- [ ] **Complete** — "Do nothing" is compared, costs are included, and the recommendation is one clear choice. Pending the sponsor's decision.
