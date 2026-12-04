@@ -16,7 +16,7 @@ This is the one file your instructor checks each week. Keep each entry short: so
 - **Open questions:** The detail page found its record in the group list. We still need to verify the separate lookup in Data & API §4 before Week 8.
 - **AI use:** Copilot tested one task at a time; T8 showed the existing host check already worked.
 - **Change request:** None.
-- **Instructor response:** *(For the instructor.)*
+- **Instructor response:** *jLyst: Approved*
 
 ---
 ## Week 6 — November 25, 2026
