@@ -1,8 +1,10 @@
 # HostCircle — Specification
 
-**Version:** 0.2 (draft)
+**Version:** 1.0
 
-**Review status:** The Constitution is approved. This is the Week 2 draft for team review; prototype testing and final approval remain Week 3 work.
+**Approved on:** Pending **by:** Product Owner Jacob · Architecture Lead Kenneth Elmore · Delivery Lead Matthew McCreary
+
+**Review status:** The Constitution is approved. Version 1.0 is ready for team review. The prototype test is still to be completed.
 
 ## 0. Constitution
 
@@ -18,48 +20,52 @@ Non-negotiable principles this product must never violate, regardless of feature
 
 ## 1. Problem & Evidence
 
-**Problem and success:** Early interviews suggest that planning can be spread across texts, social media events, and memory, making it hard to keep track of guests and what people are bringing. One host described duplicate snacks and missing ice, another saud some friends miss event details and that the same person usually hosts. These are early findings from three people, not proof that all groups have the same problem. Proposed success measure during a four-week pilot, at least 80% of gatherings created have a host and at least one contribution recorded, with participant feedback about whether responsibilities feel fairly shared. The team must confirm the measure and whether a pilot is feasible.
+**Problem and success:** Friends and groups who regularly host gatherings usually keep their plans inside group chats, social media event, and even memory. The different hosts we interviewd mentioned duplicate items being brought like snacks and essential items like ice were missed. One interviewee said they relyon mostly memory and chats for plans. These are early findings from only 3 people.
+Success: At least 80% of gatherings created should have a host and at least one contribution recorded from a 4 week pilot with a small number of groups.
 
 **Evidence:**
 
 | ID | What we heard or saw | From whom |
 |----|----------------------|-----------|
-| E1 | Planning begins about 2–3 weeks before an event; the host selects a date and uses a group chat to estimate attendance. | Two friends who host gatherings; combined interview notes. The notes do not separate which person made each point. |
-| E2 | Food and drinks are difficult to coordinate, the notes describe duplicate snack items while important things such as ice may be missed. | Same combined interview notes as E1. |
-| E3 | Hosting is chosen randomly, while the host keeps a list of people and the items they plan to bring to avoid duplicates or anything missing. | Same combined interview notes as E1. |
-| E4 | The host keeps backup supplies and may ask someone else to cover an item when a person cancels. | Same combined interview notes as E1. |
-| E5 | She plans through texts and Facebook event posts, but worries that friends who do not check Facebook may miss the invite. | Matthew's wife, interviewed by Matthew; interview date not provided. |
-| E6 | She finds it hard to track what people are bringing and currently relies on memory and scattered text messages. | Matthew's wife, interviewed by Matthew; interview date not provided. |
-| E7 | For her own event, she hosted because she started it; for other gatherings, whoever wants to host does. She said it is usually the same person hosting. | Matthew's wife, interviewed by Matthew; interview date not provided. |
-| E8 | When plans or contributions change, she may change the food choices. | Matthew's wife, interviewed by Matthew; interview date not provided. |
+| E1 | Planning begins about 2–3 weeks before an event; the host selects a date and uses a group chat to estimate attendance. | Two friends who host gatherings, combined interview notes. The notes do not separate which person made each point. Jakes Friends interviewed November 11th |
+| E2 | Food and drinks are difficult to coordinate, the notes describe duplicate snack items while important things such as ice may be missed. | Same combined interview notes as E1. Jakes Friends interviewed November 11th |
+| E3 | Hosting is chosen randomly, while the host keeps a list of people and the items they plan to bring to avoid duplicates or anything missing. | Same combined interview notes as E1. Jakes Friends interviewed November 11th |
+| E4 | The host keeps backup supplies and may ask someone else to cover an item when a person cancels. | Same combined interview notes as E1. Jakes Friends interviewed November 11th |
+| E5 | She plans through texts and Facebook event posts, but worries that friends who do not check Facebook may miss the invite. | Matthew's wife, interviewed by Matthew on Tuesday November 10th |
+| E6 | She finds it hard to track what people are bringing and currently relies on memory and scattered text messages. | Matthew's wife, interviewed by Matthew on Tuesday November 10th |
+| E7 | For her own event, she hosted because she started it; for other gatherings, whoever wants to host does. She said it is usually the same person hosting. | Matthew's wife, interviewed by Matthew on Tuesday November 10th |
+| E8 | When plans or contributions change, she may change the food choices. | Matthew's wife, interviewed by Matthew by Tuesday November 10th |
+**Risk of assumption:** Groups will record who is bringing what in HostCircle instead of staying in their group chat. We'll find out in the prototype test by watching whether people complete "Add Contribution" without help.
+
+**Prototype test:** Planned with 3 people outside the team. Results and any spec change made because of them will be recorded here.
 
 ---
 
 ## 2. Scope
 
-**In scope (proposed):** Creating gatherings, assigning a host to a gathering, and recording contributions with the item and responsible member.
+**In scope:** Creating gatherings, assigning a host to a gathering, and recording contributions, such as an item and its responsible member, for fixed fictional groups.
 
-**Out of scope (proposed):** Features beyond those listed above, unless we decide to change the scope after reviewing the questions. Event invitations, RSVP/headcount tracking, and automatic hosting rotation are not defined yet.
+**Out of scope:** RSVP/headcount tracking (Q2), automatic next host choice, ranking, or scoring (Q1), duplicate item handling and cancellations (Q4), invitations and notifications (Q9), editing or deleting contributions, group and member management, and real login.
 
 ---
 
 ## 3. User Scenarios
 
-**S1: Create a gathering** — Proposed priority: P1
+**S1: Create a gathering** — Priority: P1
 - Actor: Group member
 - Trigger: The group decides to hold a gathering.
 - Steps: Select a group > enter a title and date/time > create the gathering.
 - Success outcome: The gathering appears in the group's gathering list.
 - Failure outcome: A required title or date/time is missing > the gathering is not created and the missing information is identified.
 
-**S2: Assign a host** — Proposed priority: P1
+**S2: Assign a host** — Priority: P1
 - Actor: Group member
 - Trigger: The group has decided who will host a gathering.
 - Steps: Open the gathering > select a member of the group as host > save the assignment.
 - Success outcome: The selected member is shown as the gathering's host.
 - Failure outcome: The selected person is not a member of the group > the assignment is not saved and the issue is identified.
 
-**S3: Record and review contributions** — Proposed priority: P1
+**S3: Record and review contributions** — Priority: P1
 - Actor: Group member
 - Trigger: A member agrees to bring an item to a gathering.
 - Steps: Open the gathering > enter the item and responsible member > save > review the contribution list.
@@ -70,13 +76,13 @@ Non-negotiable principles this product must never violate, regardless of feature
 
 ## 4. Requirements & Acceptance Tests
 
-The requirements and priorities below are draft proposals. The Product Owner and team must confirm them; the interview does not establish that each is a P1 need.
+R1–R3 are all P1. Together they are the smallest complete journey, create a gathering, name its host, and list who is bringing what.
 
 | ID | Requirement | Priority | Acceptance test (do → expect) | Evidence |
 |----|-------------|----------|-------------------------------|----------|
-| R1 | When a group member creates a gathering with a title and date/time, the system shall save it to the selected group and make it available in that group's gathering list. | Proposed P1 | Create a gathering with a title and date/time > it shows in the selected groups list with those details. Submit without a title or date/time > it is not created and the missing information is identified. | E1, E5 |
-| R2 | When a group member assigns a host to a gathering, the system shall associate the selected group member with the gathering as its host. | Proposed P1 | Assign a member of the gatherings group as host > that member is shown as host. Attempt to assign a person outside the group  > the assignment is rejected. | E3, E7 |
-| R3 | When a group member records a contribution for a gathering, the system should save the item description and responsible member and make them available in the given gatherings contribution list. | Proposed P1 | Record an item and member > both appear together in the gatherings contribution list. Omit either value > the contribution is not saved and the missing information is identified. | E2, E3, E4, E6 |
+| R1 | When a group member creates a gathering with a title and a date/time in their local time, the system should save it to the selected group and show it in that group's gathering list at each viewer's local time. | P1 | Create a gathering with a title and date/time > it shows in the selected group's list with those details. Submit without a title or date/time > it is not created and the missing information is identified. Open Sunday Potluck (stored 2026-12-06T01:00:00Z) > a viewer in Chicago sees Saturday, Dec 5 at 7 p.m.; a viewer in Indianapolis sees 8 p.m. | E1, E5, ASSUMPTION (time zones, ADR-05) |
+| R2 | When a group member assigns a host to a gathering, the system should associate the selected group member with the gathering as its host. | P1 | Assign a member of the gathering's group as host > that member is shown as host. Attempt to assign a person outside the group > the assignment is rejected. | E3, E7 |
+| R3 | When a group member records a contribution for a gathering, the system should save the item description and responsible member and make them available in the gathering's contribution list. | P1 | Record an item and member > both appear together in the gathering's contribution list. Omit either value > the contribution is not saved and the missing information is identified. Open a fresh contribution form > Responsible member shows no selection, even if only Alex is eligible. | E2, E3, E4, E6 |
 
 ---
 
@@ -84,26 +90,35 @@ The requirements and priorities below are draft proposals. The Product Owner and
 
 | ID | Question | Raised by | Owner | Status |
 |----|----------|-----------|-------|--------|
-| Q1 | Does HostCircle need to calculate or recommend whose turn is next, or are recording past hosts and assigning each gatherings host sufficient? The Constitution requires fair rotation, while interviewees described informal hosting and one said the same person usually hosts. | Product Owner, after interviews | Product Owner and team | Open |
-| Q2 | Should estimated headcount or RSVP tracking be included in the first version? Interviewees described estimating attendance in group chats, and one said some friends miss Facebook event invitations. | Product Owner, after interviews | Product Owner and team | Open |
-| Q3 | What qualifies as a contribution, and is quantity needed? | Product Owner, after interview | Product Owner and team | Open |
-| Q4 | Should duplicate items be prevented or epressed, or left to the group to rfigure out? What happens when a contributor cancels? | Product Owner, after interview | Product Owner and team | Open |
-| Q5 | Who may assign a host or record and edit a contribution for another member? | Product Owner / Architecture Lead | Product Owner and team | Open |
-| Q6 | Will the prototype use fixed sample groups and members, or must users create groups and manage membership? | Architecture Lead | Architecture Lead | Open |
-| Q7 | Is a four-week pilot doable? How will feedback about fair sharing be collected? | Product Owner | Product Owner and team | Open |
-| Q8 | Is the proposed 80% pilot measure appropriate, and what counts as a gathering with a recorded contribution? | Product Owner | Product Owner and team | Open |
-| Q9 | Should HostCircle send or display gathering details so members who do not check a social media event or group chat still see them? | Product Owner, after Matthew's interview | Product Owner and team | Open |
+| Q1 | Does HostCircle calculate or recommend whose turn is next? | Product Owner, after interviews | Product Owner | Resolved: P1 records each gathering's host and shows it when the gathering is reopened, no automatic next host, ranking, or score. |
+| Q2 | Is RSVP/headcount tracking in the first version? | Product Owner, after interviews | Product Owner | Resolved: not in P1, reconsider after evaluation. |
+| Q3 | What counts as a contribution, and is quantity needed? | Product Owner, after interview | Product Owner | Resolved: one item description plus one responsible group member, quantity goes in the description ex. "Two bags of ice". |
+| Q4 | Should duplicate items be prevented, and what happens when a contributor cancels? | Product Owner, after interview | Product Owner | Resolved: deferred, not in P1, the group sorts it out. |
+| Q5 | Who may assign a host or record a contribution for another member? | Product Owner/Architecture Lead | Product Owner | Resolved: any member of the gathering's group may record the host and an item another group member agreed to bring, the host and responsible member must belong to that group, editing and deleting are not in P1. |
+| Q6 | Fixed sample groups or user-managed groups? | Architecture Lead | Architecture Lead | Resolved: fixed fictional groups; Alex (Game Club, Sunday Supper), Jo (Game Club), Sam (Book Swap only). |
+| Q7 | Is a four week pilot doable, and how is fairness feedback collected? | Product Owner | Product Owner | Resolved: deferred, the pilot is a post-course evaluation. |
+| Q8 | Is the 80% measure appropriate? | Product Owner | Product Owner | Resolved: deferred, stays as the proposed evaluation target. |
+| Q9 | Should HostCircle show details to members who miss social media invites? | Product Owner, after Matthew's interview | Product Owner | Resolved: deferred, invitations and notifications are not in P1. |
+| Q10 | Should the contribution member picker start blank or select the only eligible member? | Architecture Lead (Plan 5) | Product Owner | Resolved: starts blank, the form identifies a missing member and saves nothing. |
 
 ---
 
 ## 6. Constraints & Assumptions
 
-- The four-week pilot and 80% measure are proposals.
-- E1–E4 combine notes from two friends and do not identify which person made each point. E5–E8 summarize a separate interview Matthew conducted with his wife; her interview date was not provided.
-- Hosting rotation, headcount tracking, contribution rules, and permissions remain unresolved until the open questions are answered.
+- The class build is a simulation: fixed fictional groups, one demo member (Alex), and data saved in one browser only.
+- The four-week pilot and 80% measure are proposals for a later evaluation, not part of the class build.
+- E1–E4 combine notes from two friends and do not identify which person made each point. E5–E8 summarize a separate interview Matthew conducted with his wife on Tuesday, November 10th. 
 
 ---
 
 ## 7. Review & Approval
 
-**Week 2 draft review:** Jake (Product Owner) — reviewed the draft requirements and priorities on 2026-11-22. This review does not approve the final Specification; Week 3 prototype evidence and team approval are still required.
+Approval is recorded in the header once the Product Owner, Architecture Lead, and Delivery Lead have each replied approved. Earlier review: Jake (Product Owner) reviewed the draft requirements and priorities on 2026-11-22.
+
+---
+
+## SVC Self-Check
+
+- [X] **Simple** — each requirement is one sentence in one EARS pattern (When..., the system shall...).
+- [ ] **Valuable** — the Constitution has 3 principles, the Evidence table has rows from people outside the team, each P1 requirement cites evidence or says ASSUMPTION, and the riskiest assumption is named. Still needed: the prototype test result.
+- [ ] **Complete** — S1–S3 each have an actor, trigger, steps, and both outcomes; every requirement has an ID, priority, and acceptance test; no open question blocks a P1 requirement. Still needed: team approval, and Jim's OK to keep all three scenarios as P1.
