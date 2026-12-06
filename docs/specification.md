@@ -4,7 +4,7 @@
 
 **Approved on:** Pending **by:** Product Owner Jacob · Architecture Lead Kenneth Elmore · Delivery Lead Matthew McCreary
 
-**Review status:** The Constitution is approved. Version 1.0 is ready for team review. The prototype test is still to be completed.
+**Review status:** The Constitution is approved. Version 1.0 is ready for team review. The prototype test is now complete showing in E9-E11
 
 ## 0. Constitution
 
@@ -14,7 +14,7 @@ Non-negotiable principles this product must never violate, regardless of feature
 |---|---|---|
 | **1** | **HostCircle must support fair hosting rotation and must not give one regular group member permanent control over another member's hosting assignments or contributions.** | The purpose of HostCircle is to help groups share hosting responsibilities fairly. Giving one regular member permanent control over another member's participation could work against that purpose. |
 | **2** | **HostCircle must not publicly rank, score, or shame members based on how often they host or contribute.** | Tracking is meant to help the group stay organized and fair, not turn gatherings into a competition or create pressure between friends. |
-| **3** | **HostCircle must only collect information needed to organize the group, its gatherings, hosting rotation, and contributions.** | The product should stay focused on organizing gatherings and avoid collecting unnecessary personal information. |
+| **3** | **HostCircle must only collect information needed to organize the group, its gatherings, hosting rotation, and contributions.** | The product shall stay focused on organizing gatherings and avoid collecting unnecessary personal information. |
 
 ---
 
@@ -35,9 +35,13 @@ Success: At least 80% of gatherings created should have a host and at least one 
 | E6 | She finds it hard to track what people are bringing and currently relies on memory and scattered text messages. | Matthew's wife, interviewed by Matthew on Tuesday November 10th |
 | E7 | For her own event, she hosted because she started it; for other gatherings, whoever wants to host does. She said it is usually the same person hosting. | Matthew's wife, interviewed by Matthew on Tuesday November 10th |
 | E8 | When plans or contributions change, she may change the food choices. | Matthew's wife, interviewed by Matthew by Tuesday November 10th |
+| E9 | Created Game Night and made Jo the host with no issues. When adding napkins for Alex, typed the item first and tried to add it before realizing he had to pick a member, then completed it. | Prototype test, Tester 1 (a friend of Jake), Saturday, December 5, 2026. |
+| E10 | Finished all three tasks with no issues. Asked whether he would enter his own contributions if he were bringing something. | Prototype test, Tester 2 (a friend of Jake), Saturday, December 5, 2026. |
+| E11 | Finished all three tasks with no issues. Asked whether "title" was where the name of the game night goes. | Prototype test, Tester 3 (a friend of Jake), Friday, December 4, 2026. |
+
 **Risk of assumption:** Groups will record who is bringing what in HostCircle instead of staying in their group chat. We'll find out in the prototype test by watching whether people complete "Add Contribution" without help.
 
-**Prototype test:** Planned with 3 people outside the team. Results and any spec change made because of them will be recorded here.
+**Prototype test:** Three people outside the team tried creating a gathering, assigning a host, and recording a contribution. All three finished without help. One tried to add a contribution before choosing a member, then fixed it on his own after the form flagged it, another asked whether he would enter his own contributions, another asked whether "title" meant the name of the gathering. Spec change: none, because every tester finished every task they were given, and the one error (a missing member) is the case R3 already says the form must catch. This test shows people can complete the steps without help, but does not show they would use HostCircle over traditional chats.
 
 ---
 
@@ -80,9 +84,9 @@ R1–R3 are all P1. Together they are the smallest complete journey, create a ga
 
 | ID | Requirement | Priority | Acceptance test (do → expect) | Evidence |
 |----|-------------|----------|-------------------------------|----------|
-| R1 | When a group member creates a gathering with a title and a date/time in their local time, the system should save it to the selected group and show it in that group's gathering list at each viewer's local time. | P1 | Create a gathering with a title and date/time > it shows in the selected group's list with those details. Submit without a title or date/time > it is not created and the missing information is identified. Open Sunday Potluck (stored 2026-12-06T01:00:00Z) > a viewer in Chicago sees Saturday, Dec 5 at 7 p.m.; a viewer in Indianapolis sees 8 p.m. | E1, E5, ASSUMPTION (time zones, ADR-05) |
-| R2 | When a group member assigns a host to a gathering, the system should associate the selected group member with the gathering as its host. | P1 | Assign a member of the gathering's group as host > that member is shown as host. Attempt to assign a person outside the group > the assignment is rejected. | E3, E7 |
-| R3 | When a group member records a contribution for a gathering, the system should save the item description and responsible member and make them available in the gathering's contribution list. | P1 | Record an item and member > both appear together in the gathering's contribution list. Omit either value > the contribution is not saved and the missing information is identified. Open a fresh contribution form > Responsible member shows no selection, even if only Alex is eligible. | E2, E3, E4, E6 |
+| R1 | When a group member creates a gathering with a title and a date/time in their local time, the system shall save it to the selected group and show it in that group's gathering list at each viewer's local time. | P1 | Create a gathering with a title and date/time > it shows in the selected group's list with those details. Submit without a title or date/time > it is not created and the missing information is identified. Open Sunday Potluck (stored 2026-12-06T01:00:00Z) > a viewer in Chicago sees Saturday, Dec 5 at 7 p.m.; a viewer in Indianapolis sees 8 p.m. | E1, E5, ASSUMPTION (time zones, ADR-05) |
+| R2 | When a group member assigns a host to a gathering, the system shall associate the selected group member with the gathering as its host. | P1 | Assign a member of the gathering's group as host > that member is shown as host. Attempt to assign a person outside the group > the assignment is rejected. | E3, E7 |
+| R3 | When a group member records a contribution for a gathering, the system shall save the item description and responsible member and make them available in the gathering's contribution list. | P1 | Record an item and member > both appear together in the gathering's contribution list. Omit either value > the contribution is not saved and the missing information is identified. Open a fresh contribution form > Responsible member shows no selection, even if only Alex is eligible. | E2, E3, E4, E6 |
 
 ---
 
@@ -120,5 +124,5 @@ Approval is recorded in the header once the Product Owner, Architecture Lead, an
 ## SVC Self-Check
 
 - [X] **Simple** — each requirement is one sentence in one EARS pattern (When..., the system shall...).
-- [ ] **Valuable** — the Constitution has 3 principles, the Evidence table has rows from people outside the team, each P1 requirement cites evidence or says ASSUMPTION, and the riskiest assumption is named. Still needed: the prototype test result.
+- [X] **Valuable** — the Constitution has 3 principles, the Evidence table has rows from people outside the team plus the prototype test, each P1 requirement cites evidence or says ASSUMPTION, and the riskiest assumption is named.
 - [ ] **Complete** — S1–S3 each have an actor, trigger, steps, and both outcomes; every requirement has an ID, priority, and acceptance test; no open question blocks a P1 requirement. Still needed: team approval, and Jim's OK to keep all three scenarios as P1.
