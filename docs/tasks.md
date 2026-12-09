@@ -1,9 +1,10 @@
 # HostCircle — Tasks
 
+
 **Owner:** Matthew McCreary, Delivery Lead  
 **Week 5 review:** November 19, 2026 · **Week 6 document cross-check:** November 25, 2026  
 **Week 7 validation:** December 2, 2026. The P1 rerun reached T11; both Week 6 gaps were tested and closed in §3.  
-**Task list approval:** Pending review by Matthew (Delivery Lead), Kenneth (Architecture Lead), and Jacob (Product Owner).
+**Team review:** Matthew confirmed on December 9, 2026 that the team reviewed the current documents. Final dated approval of this Week 8 update has not been recorded.
 
 ## 1. Task List
 
@@ -15,20 +16,22 @@
 
 S2 comes before S3 in the build. The app should let a member add an item before a host is picked: both features need a saved gathering (T6).
 
-The statuses below are the final-build backlog carried over from Week 6. Leave them unchanged during the Week 7 validation. Use the current Specification and Kenneth’s revised Plan for the temporary rerun; put the results in §3.
+**Week 8:** The team review is complete. Specification §5 resolves Q6 (fixed groups), Q5 (group permissions), and Q3 (what counts as a contribution), so T1, T7 and T9 are no longer blocked on those questions. Their task dependencies still apply. The Week 7 results in §3 are for the temporary build.
+
+Build T0 in the repository root, then work through T1–T11 in order. Mark each task In progress when it starts. Mark it Done after a person performs its check on the final build, the screen and data match the design documents, and a teammate checks it. If a new question blocks a task, record it in the Specification and reference its Q number here.
 
 | ID | Task | Priority | Traces to | Depends on | Done when | Status |
 |---|---|---|---|---|---|---|
 | T0 | Set up the starter app named in the final Plan. | P1 groundwork | ADR-00 | None | The starter’s sample pages open in the browser. | Not started |
-| T1 | Connect the group selector to the agreed source of groups and members. | P1 | R1 | T0 | The group selector shows the groups available to the test member using the setup agreed in Q6. | Blocked (Q6) |
+| T1 | Connect the group selector to the agreed source of groups and members. | P1 | R1 | T0 | The group selector shows the groups available to the test member using the setup agreed in Q6. | Not started |
 | T2 | Show the gatherings for the selected group. | P1 | R1 | T1 | With fresh sample data, Game Club is empty and Sunday Supper shows Sunday Potluck. Its UTC time is `2026-12-06T01:00:00Z`; the screen shows the viewer’s local time (§3). Switching groups does not mix their records. | Not started |
 | T3 | Add the Create Gathering form. | P1 | R1 | T2 | From the selected group, a member can open the form and enter a title and date/time. | Not started |
 | T4 | Save a completed gathering to the selected group. | P1 | R1 | T3 | After saving, the title and date/time appear together in that group’s list. | Not started |
 | T5 | Catch missing gathering details. | P1 | R1 | T4 | On the Create Gathering form, a complete entry appears in the group list; leaving out the title or date/time identifies the missing field and adds no entry (R1 acceptance test). | Not started |
-| T6 | Open a saved gathering from its group’s list. | P1 | R1, R2, R3 | T5 | Selecting a gathering opens its details with the same title and date/time as the list entry. | Not started |
-| T7 | Save the member selected as host. | P1 | R2 | T6 | Using the permissions agreed in Q5, assigning a group member makes that person’s name appear as host on the gathering. | Blocked (Q5) |
+| T6 | Open a saved gathering from its group’s list. | P1 | R1, R2, R3 | T5 | Opening a gathering calls the simulated single-gathering read in Data & API §4. Check the returned ID, fields and success status against the contract; the title and local time match the list. Back to group returns to the same group. | Not started |
+| T7 | Save the member selected as host. | P1 | R2 | T6 | Using the permissions agreed in Q5, assigning a group member makes that person’s name appear as host on the gathering. | Not started |
 | T8 | Reject a host who is outside the gathering’s group. | P1 | R2 | T7 | A group member can be saved and shown as host, but trying an outside member through the simulated API is rejected and leaves the displayed host unchanged (R2 acceptance test). | Not started |
-| T9 | Record an item and the member bringing it. | P1 | R3 | T6 | A fresh form starts with no member selected, even when only Alex is available. After choosing Alex and entering an item, saving returns both for that gathering. | Blocked (Q3, Q5) |
+| T9 | Record an item and the member bringing it. | P1 | R3 | T6 | A fresh form starts with no member selected, even when only Alex is available. After choosing Alex and entering an item, saving returns both for that gathering. | Not started |
 | T10 | Show the contributions for one gathering. | P1 | R3 | T9 | The gathering’s contribution list shows each saved item beside the name of the person bringing it. | Not started |
 | T11 | Catch incomplete contributions. | P1 | R3 | T10 | An item with no member, or a member with no item, shows an error beside the missing field and adds nothing. Explicitly choosing Alex and entering the item adds exactly one row (R3; steps in §3). | Not started |
 
@@ -85,10 +88,23 @@ The statuses below are the final-build backlog carried over from Week 6. Leave t
 
 ## 4. Build Notes (Week 8)
 
-Reserved for the final build: live URL, simulated requirements, and anything left out.
+**As of December 9:** Team document review is complete. No Week 8 final-build task has a recorded manual pass and teammate check yet.
+
+- **Live URL:** Not yet published or verified. After T0 passes, publish from the root of `main`, open the site in a browser, and record the verified link here.
+- **Simulated (planned; verify on the final site):** R1–R3 use Alex as the demo member and fixed fictional memberships rather than real login. JSON supplies the starting records; functions in `data.js` and browser storage stand in for the API and database. R1 saves gatherings, R2 saves host assignments, and R3 saves contributions. Changes persist in the same browser; there is no shared live database.
+- **Not built / outside P1:** Automatic host selection, RSVPs, duplicate-item handling, contribution editing or deletion, invitations and notifications are outside the approved P1 scope. No P2/P3 tasks are listed in §1. Confirm the final scope after testing.
+
+| Final manual check | Expected result | Week 8 result |
+|---|---|---|
+| R1 · Create and reopen | Save Game Night in Game Club; refresh and reopen it. It stays in that group. A missing title or date/time adds nothing and identifies the field. Sunday Potluck shows Dec. 5 at 7 p.m. in Chicago and 8 p.m. in Indianapolis. Verify the individual record lookup at T6. | Pending |
+| R2 · Assign a host | Assign Jo and refresh. An attempt to assign Sam, who is outside Game Club, is rejected; Jo remains host. | Pending |
+| R3 · Record a contribution | On a fresh Sunday Potluck form, Alex is eligible but not preselected. Leaving either field blank adds nothing and identifies that field. One complete submission shows one item with its member after refresh. | Pending |
+
+For each final check, replace Pending with the date, actual result, tester and teammate who checked it. Then confirm the live site opens with sample data and matches the Style Guide.
 
 ## SVC Self-Check
 
 - [x] **Simple:** Each task describes one step and an observable result.
 - [x] **Valuable:** Every task points to a requirement or to the shared starter decision.
-- [x] **Complete:** The P1 cross-check and both weeks’ validation results are recorded. Dated team approval is still pending; §4 is for the Week 8 build.
+- [ ] **Complete:** The cross-check, Week 6–7 gap results and team review are recorded. Finish the final checks and Build Notes, verify the Pages link and enter dated approval before checking this box.
+
