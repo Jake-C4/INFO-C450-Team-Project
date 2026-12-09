@@ -2,9 +2,9 @@
 
 > **When:** Week 2, alongside the Spec · **Owner:** Matthew McCreary — Delivery Lead (whole team approves) · **Done when:** every item in the SVC Self-Check at the end is true.
 >
-> **Version:** 1.0 (Draft)
+> **Version:** 1.1 · December 9, 2026 (Week 8 navigation and form guidance)
 >
-> **Approved on:** Pending **by:** Delivery Lead Matthew McCreary · Product Owner Jacob · Architecture Lead Kenneth Elmore
+> **Review:** Team review of the existing documents confirmed December 9. **Final approval of v1.1:** Pending dated sign-off by Delivery Lead Matthew McCreary · Product Owner Jacob · Architecture Lead Kenneth Elmore
 >
 > **Filled-in Example:** `docs/examples/style-guide-example.md`
 
@@ -78,14 +78,14 @@ Every button, link, and form field must be accessible using a keyboard and show 
 | **Button (secondary)** | White background, dark green text, and a dark green border. Used for actions such as "Cancel" or "Back." On hover, the background changes to light gray. Keyboard focus uses the same visible outline. Disabled buttons are visibly inactive. If an action fails, a text error message explains the problem. |
 | **Card** | Cards display gatherings, group information, or member contributions. They use a light gray (`#F1F5F9`) background, a 1px gray border, 8px rounded corners, and 16px internal spacing. Interactive cards show a stronger border on hover and a visible focus outline. Disabled cards display an "Unavailable" label. Cards containing errors show a clear explanation in red text. Noninteractive cards do not change on hover or receive keyboard focus. |
 | **Form field** | Fields have white backgrounds, gray borders, and clearly visible labels above each input. Fields use 16px text and a minimum height of 44px. On hover, the border becomes dark green. On focus, a visible outline appears. Disabled fields use light gray backgrounds and cannot be edited. Invalid fields receive a red border and an error message explaining what needs to be corrected. |
-| **Navigation** | Navigation remains consistent across pages and includes Dashboard, Groups, Gatherings, and Profile. Links use dark gray text, with the active page identified using dark green text and an underline. On hover, links become underlined. Keyboard focus uses the same visible outline. Unavailable pages are not clickable and are labeled "Coming Soon" if shown. Navigation errors display a readable message without removing access to other pages. On smaller screens, navigation adjusts to fit without horizontal scrolling. |
+| **Navigation** | Start at Groups. Selecting a group shows its gatherings. Each gathering title opens its detail page, which includes the host and contributions. “Back to group” returns to the same group. Dashboard and Profile are outside P1; omit those links. Links use dark gray text, with the active page identified using dark green text and an underline. On hover, links become underlined. Keyboard focus uses the same visible outline. Navigation errors display a readable message without removing access to other pages. On smaller screens, navigation adjusts to fit without horizontal scrolling. |
 
 **Additional Component Rules**
 
 - Buttons must use clear action words so users understand what will happen when selecting them.
 - Forms must display confirmation messages when information is successfully saved.
-- Required fields must be clearly labeled.
-- Error messages must explain what went wrong and how the user can correct it.
+- Required fields must be clearly labeled. On a new contribution form, show “Select a responsible member” until someone chooses, even when only Alex is available.
+- Place each missing-field message beside its field and keep the existing list visible. Use “Choose a responsible member.” for a missing member and “Enter an item to bring.” for a missing item.
 - Disabled controls should remain readable and visibly different from available controls.
 - The same component styles should be used throughout the application.
 
@@ -97,4 +97,5 @@ Every button, link, and form field must be accessible using a keyboard and show 
 - [x] **Valuable** — Every rule would change how a screen gets built; the brand principles actually rule things out.
 - [ ] **Complete** — Every section is filled or marked "N/A because…"; every color meets its contrast target; components include hover, focus, disabled, and error states; the whole team has approved it.
 
-**Pending:** Final review and approval from the Product Owner, Architecture Lead, and Delivery Lead.
+**Final screen check:** On the published app, use the keyboard to open a gathering and return to its group. Check focus, missing-field messages and the narrow-screen layout. Record dated approval after the team checks this revision.
+
