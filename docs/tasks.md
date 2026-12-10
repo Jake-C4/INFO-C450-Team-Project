@@ -88,20 +88,34 @@ Build T0 in the repository root, then work through T1–T11 in order. Mark each 
 
 ## 4. Build Notes (Week 8)
 
-**As of December 9:** Team document review is complete. No Week 8 final-build task has a recorded manual pass and teammate check yet.
+4. Build Notes (Week 8)
 
-- **Live URL:** Not yet published or verified. After T0 passes, publish from the root of `main`, open the site in a browser, and record the verified link here.
-- **Simulated (planned; verify on the final site):** R1–R3 use Alex as the demo member and fixed fictional memberships rather than real login. JSON supplies the starting records; functions in `data.js` and browser storage stand in for the API and database. R1 saves gatherings, R2 saves host assignments, and R3 saves contributions. Changes persist in the same browser; there is no shared live database.
-- **Not built / outside P1:** Automatic host selection, RSVPs, duplicate-item handling, contribution editing or deletion, invitations and notifications are outside the approved P1 scope. No P2/P3 tasks are listed in §1. Confirm the final scope after testing.
+**Verified by:** Matthew McCreary, Delivery Lead  
+**Date:** December 9, 2026  
+**Result:** I checked all 12 tasks (T0–T11) in the local final build of HostCircle. All 12 passed.
 
-| Final manual check | Expected result | Week 8 result |
+| Task | What I checked | Result |
 |---|---|---|
-| R1 · Create and reopen | Save Game Night in Game Club; refresh and reopen it. It stays in that group. A missing title or date/time adds nothing and identifies the field. Sunday Potluck shows Dec. 5 at 7 p.m. in Chicago and 8 p.m. in Indianapolis. Verify the individual record lookup at T6. | Pending |
-| R2 · Assign a host | Assign Jo and refresh. An attempt to assign Sam, who is outside Game Club, is rejected; Jo remains host. | Pending |
-| R3 · Record a contribution | On a fresh Sunday Potluck form, Alex is eligible but not preselected. Leaving either field blank adds nothing and identifies that field. One complete submission shows one item with its member after refresh. | Pending |
+| T0 | I opened the starter collection and selected Coffee Corner. Its detail page opened. | Passed |
+| T1 | Game Club was selected by default. Alex could choose Game Club or Sunday Supper. Book Swap was not listed. | Passed |
+| T2 | Game Club started empty. Switching to Sunday Supper showed Sunday Potluck, and switching back removed it from view. | Passed |
+| T3 | I opened Create Gathering, entered a title and time, and canceled. The form reopened blank and nothing was added. | Passed |
+| T4 | Saving a gathering added it once to the selected group. It stayed after refresh and did not appear in the other group. | Passed |
+| T5 | Leaving out the title showed “Enter a title.” Leaving out the date and time showed “Enter a date and time.” Neither attempt added a gathering. | Passed |
+| T6 | I opened Sunday Potluck from Sunday Supper. The list and detail showed the same local time, and Back to group returned me to Sunday Supper. | Passed |
+| T7 | I selected Jo as the host of a Game Club gathering. Jo was still shown as host after refresh. | Passed |
+| T8 | The Game Club host picker offered Alex and Jo. Sam was not an option. | Passed |
+| T9 | On Sunday Potluck, the member field started blank even though Alex was the only choice. A contribution could be saved before a host was assigned. | Passed |
+| T10 | After reopening the gathering, the saved item still appeared beside the responsible member’s name. It did not appear in a different gathering. | Passed |
+| T11 | Leaving out the member showed “Choose a responsible member.” Leaving out the item showed “Enter an item to bring.” Both messages appeared beside the missing field, and neither attempt added a contribution. | Passed |
 
-For each final check, replace Pending with the date, actual result, tester and teammate who checked it. Then confirm the live site opens with sample data and matches the Style Guide.
+**Additional build checks:** Copilot tested Sunday Potluck’s stored time in two time zones. It showed Saturday, December 5 at 7:00 p.m. in Chicago and 8:00 p.m. in Indianapolis. For T6, the detail page used the single-gathering read and returned the expected record. For T8, a direct attempt to assign Sam was rejected and Jo remained host. For T9–T11, one valid submission saved exactly one Napkins — Alex entry; the two incomplete submissions left that count at one.
 
+**What is simulated:** The app uses Alex as the demo member. JSON supplies the sample data, and browser storage saves gatherings, host assignments, and contributions between visits. The prototype does not use a real login or shared database.
+
+**Outside the first build:** Automatic host selection, RSVPs, duplicate-item handling, contribution editing or deletion, invitations, and notifications.
+
+**Remaining sign-off:** My local walkthrough is complete. A separate teammate check for T2–T11, confirmation of the T6 response status against the API design, and the final check on GitHub Pages have not yet been recorded. Add the verified live URL and approval date after those checks.
 ## SVC Self-Check
 
 - [x] **Simple:** Each task describes one step and an observable result.
