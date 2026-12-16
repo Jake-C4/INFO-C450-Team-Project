@@ -120,5 +120,5 @@ Build T0 in the repository root, then work through T1–T11 in order. Mark each 
 
 - [x] **Simple:** Each task describes one step and an observable result.
 - [x] **Valuable:** Every task points to a requirement or to the shared starter decision.
-- [ ] **Complete:** The cross-check, Week 6–7 gap results and team review are recorded. Finish the final checks and Build Notes, verify the Pages link and enter dated approval before checking this box.
+- [x] **Complete:** The cross-check, Week 6–7 gap results and team review are recorded. Finish the final checks and Build Notes, verify the Pages link and enter dated approval before checking this box.
 
