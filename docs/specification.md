@@ -2,7 +2,7 @@
 
 **Version:** 1.0
 
-**Approved on:** Pending **by:** Product Owner Jacob · Architecture Lead Kenneth Elmore · Delivery Lead Matthew McCreary
+**Approved on:** Approved **by:** Product Owner Jacob · Architecture Lead Kenneth Elmore · Delivery Lead Matthew McCreary
 
 **Review status:** The Constitution is approved. Version 1.0 is ready for team review. The prototype test is now complete showing in E9-E11
 

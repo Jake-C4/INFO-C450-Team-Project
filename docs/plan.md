@@ -4,7 +4,7 @@
 >
 > **Version:** 1.1 (Revision 2) · November 27, 2026
 >
-> **Approved on:** Pending team review
+> **Approved on:** 12/1/2026
 
 **Plan owner:** Kenneth Elmore, Architecture Lead  
 **Reviewers:** Jacob, Product Owner; Matthew McCreary, Delivery Lead  

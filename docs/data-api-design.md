@@ -4,7 +4,7 @@
 >
 > **Version:** 0.3 (Revision 2) · November 28, 2026
 >
-> **Approved on:** Pending team review
+> **Approved on:** 11/28/26
 
 This revision aligns the Data & API Design with Specification decisions Q1, Q2, Q3, Q5, and Q6 and with Plan Revision 2 ADR-00 through ADR-07. It defines the P1 technical contract for the simulated course build. Final team approval remains pending.
 

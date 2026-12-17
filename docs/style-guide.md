@@ -4,7 +4,7 @@
 >
 > **Version:** 1.0 (Draft)
 >
-> **Approved on:** Pending **by:** Delivery Lead Matthew McCreary · Product Owner Jacob · Architecture Lead Kenneth Elmore
+> **Approved on:** Pending **by:** Delivery Lead Matthew McCreary · Product Owner Jacob (Approved) · Architecture Lead Kenneth Elmore
 >
 > **Filled-in Example:** `docs/examples/style-guide-example.md`
 
