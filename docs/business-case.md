@@ -44,4 +44,4 @@ Approve Option B: build HostCircle's first version by creating a gathering, assi
 
 - [x] **Simple** — about one page, no tech stack or screen details.
 - [x] **Valuable** — names a specific group and pain; success is measurable.
-- [ ] **Complete** — "Do nothing" is compared, costs are included, and the recommendation is one clear choice. Pending the sponsor's decision.
+- [x] **Complete** — "Do nothing" is compared, costs are included, and the recommendation is one clear choice. Pending the sponsor's decision.

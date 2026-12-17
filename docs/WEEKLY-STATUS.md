@@ -5,7 +5,17 @@
 > **Filled-in Example:** `docs/examples/weekly-status-example.md`
 
 This is the one file your instructor checks each week. Keep each entry short: someone should be able to read it in a minute.
+---
 
+## Week 8 — December 9, 2026
+
+- **Done:** I checked all 12 tasks (T0–T11) in the local HostCircle build, and all 12 passed. Game Night stayed in Game Club after a refresh and did not appear in Sunday Supper. Jo stayed assigned as host. On Sunday Potluck, a saved contribution showed the item and the person bringing it. Leaving either field blank showed a message beside that field and did not add another entry. — Matthew McCreary, Delivery Lead
+- **Next:** I’ll have a teammate check T2–T11. We’ll then test all three scenarios on GitHub Pages: create a gathering, assign a host, and record a contribution. I’ll add the live link, reviewer’s name, and results to `docs/tasks.md`.
+- **Blockers:** Nothing blocked the local build. The published-site check and final team sign-off are still pending.
+- **Open questions:** No new feature questions came up. The gathering detail page now reads the correct individual record. Kenneth and I still need to confirm that the simulated API returns the success code listed in the Data & API Design.
+- **AI use:** Copilot helped test a case I couldn’t try through the host picker: assigning Sam to Game Club. The app rejected the change and kept Jo as host.
+- **Change request:** None.
+- **Instructor response:** *(For the instructor.)*
 ---
 
 ## Week 7 — December 2, 2026
