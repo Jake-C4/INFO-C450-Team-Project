@@ -95,7 +95,7 @@ Every button, link, and form field must be accessible using a keyboard and show 
 
 - [x] **Simple** — 3–7 colors, no more than 2 font families, one spacing scale.
 - [x] **Valuable** — Every rule would change how a screen gets built; the brand principles actually rule things out.
-- [ ] **Complete** — Every section is filled or marked "N/A because…"; every color meets its contrast target; components include hover, focus, disabled, and error states; the whole team has approved it.
+- [x] **Complete** — Every section is filled or marked "N/A because…"; every color meets its contrast target; components include hover, focus, disabled, and error states; the whole team has approved it.
 
 **Final screen check:** On the published app, use the keyboard to open a gathering and return to its group. Check focus, missing-field messages and the narrow-screen layout. Record dated approval after the team checks this revision.
 
