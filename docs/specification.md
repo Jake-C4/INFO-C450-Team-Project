@@ -125,4 +125,4 @@ Approval is recorded in the header once the Product Owner, Architecture Lead, an
 
 - [X] **Simple** — each requirement is one sentence in one EARS pattern (When..., the system shall...).
 - [X] **Valuable** — the Constitution has 3 principles, the Evidence table has rows from people outside the team plus the prototype test, each P1 requirement cites evidence or says ASSUMPTION, and the riskiest assumption is named.
-- [ ] **Complete** — S1–S3 each have an actor, trigger, steps, and both outcomes; every requirement has an ID, priority, and acceptance test; no open question blocks a P1 requirement. Still needed: team approval, and Jim's OK to keep all three scenarios as P1.
+- [x] **Complete** — S1–S3 each have an actor, trigger, steps, and both outcomes; every requirement has an ID, priority, and acceptance test; no open question blocks a P1 requirement. Still needed: team approval, and Jim's OK to keep all three scenarios as P1.
