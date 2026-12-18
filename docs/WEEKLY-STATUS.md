@@ -15,7 +15,7 @@ This is the one file your instructor checks each week. Keep each entry short: so
 - **Open questions:** No new feature questions came up. The gathering detail page now reads the correct individual record. Kenneth and I still need to confirm that the simulated API returns the success code listed in the Data & API Design.
 - **AI use:** Copilot helped test a case I couldn’t try through the host picker: assigning Sam to Game Club. The app rejected the change and kept Jo as host.
 - **Change request:** None.
-- **Instructor response:** *(For the instructor.)*
+- **Instructor response:** *Approved*
 ---
 
 ## Week 7 — December 2, 2026
